@@ -1,0 +1,12 @@
+model:
+  name: smart
+  backbone: smart
+  checkpoint: ./ckpts/pre_bc_E31.ckpt
+  rollout_workers_per_gpu: 1
+  infer:
+    criterion: topk_prob
+    temperature: 1.0
+    long:
+      seed: 817
+      top_k: 48
+      batch_size: 20

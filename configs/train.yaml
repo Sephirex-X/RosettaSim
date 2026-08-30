@@ -1,0 +1,36 @@
+name: rosettasim
+
+data:
+  train_raw_dir: ${oc.env:ROSETTASIM_TRAIN_RAW_DIR}
+  train_max_num: 128
+  order: av_first
+
+trainer:
+  remove_unused_columns: false
+  save_safetensors: false
+  optim: adamw_torch
+  bf16: true
+  fp16: false
+  output_dir: ${oc.env:ROSETTASIM_OUTPUT_ROOT,./output}/train/${name}/checkpoints
+  num_train_epochs: 7
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 1
+  eval_strategy: "no"
+  save_strategy: epoch
+  save_steps: 2000
+  save_total_limit: 2
+  learning_rate: 3e-5
+  weight_decay: 0.1
+  warmup_ratio: 0.01
+  lr_scheduler_type: cosine
+  label_smoothing_factor: 0.1
+  logging_steps: 1
+  gradient_checkpointing: true
+  dataloader_num_workers: 4
+  report_to: wandb
+  run_name: ${name}
+  deepspeed: configs/deepspeed/zero2.json
+  max_grad_norm: 1.0
+  attn_implementation: flash_attention_2
+  resume_from: null
+  finetune: false

@@ -1,0 +1,48 @@
+model:
+  name: rosettasim
+  backbone: qwen
+  checkpoint: ./ckpts/rosettasim-qwen-0.5b
+  model_name_or_path: ${oc.env:ROSETTASIM_QWEN_MODEL_PATH,null}
+  local_files_only: false
+  vocab_size: null
+  hidden_size: null
+  pretrain_map_projector: null
+  pretrain_motion_projector: null
+  pretrain_roadnet: ${oc.env:PRETRAIN_MOTION_ENC,null}
+  pretrain_enc: ${oc.env:PRETRAIN_MOTION_ENC,null}
+  use_flash_attn: false
+  enc_gt: false
+  verbose: false
+  visualize: false
+  freeze_modules: [enc]
+  llm_tune_layers: []
+  motion_projector:
+    hidden_dim: null
+  motion_enc:
+    hidden_dim: 128
+    num_freq_bands: 64
+    num_heads: 8
+    head_dim: 16
+    dropout: 0.1
+    hist_drop_prob: 0.1
+    num_map_layers: 3
+    num_agent_layers: 6
+    pl2pl_radius: 10
+    pl2a_radius: 30
+    a2a_radius: 60
+    time_span: 30
+    num_historical_steps: 11
+    num_future_steps: 80
+  map_projector:
+    hidden_dim: 128
+  infer:
+    criterion: topk_prob
+    temperature: 1.0
+    topp: 0.95
+    short:
+      seed: 403875729
+      top_k: 48
+    long:
+      seed: 142
+      top_k: 5
+      insert_agent_type_temperature: 10

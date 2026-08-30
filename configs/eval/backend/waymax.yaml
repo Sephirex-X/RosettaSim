@@ -1,0 +1,13 @@
+backend:
+  name: waymax
+  device: cuda:0
+  gpus: [0, 1]
+  num_workers: 15
+  use_api: true
+  debug: false
+  omp_num_threads: 1
+  waymo_validation_tfrecords: ${oc.env:WAYMO_VALIDATION_TFRECORDS}
+  sd_latents: ${oc.env:PREPROCESSED_SD_LATENTS}
+  log_features_dir: ${oc.env:RTE_LOG_FEATURES_DIR}
+  validation_data_dir: ${oc.env:RTE_VALIDATION_DATA_DIR}
+  sd_ckpt_path: ${oc.env:SD_CKPT_PATH}

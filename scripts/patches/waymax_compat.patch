@@ -1,0 +1,71 @@
+--- a/waymax/agents/expert.py
++++ b/waymax/agents/expert.py
+@@ -50,7 +50,7 @@
+   next_logged_traj = datatypes.dynamic_slice(  # pytype: disable=wrong-arg-types  # jax-ndarray
+       simulator_state.log_trajectory, simulator_state.timestep + 1, 1, axis=-1
+   )
+-  combined_traj = jax.tree.map(
++  combined_traj = jax.tree_util.tree_map(
+       lambda x, y: jnp.concatenate([x, y], axis=-1),
+       prev_sim_traj,
+       next_logged_traj,
+--- a/waymax/agents/waypoint_following_agent.py
++++ b/waymax/agents/waypoint_following_agent.py
+@@ -634,7 +634,7 @@
+     new_item = jnp.tile(item[..., -1:], tile_shape)
+     return jnp.concatenate([item, new_item], axis=-1)
+ 
+-  new_traj = jax.tree.map(_repeat_last, traj)
++  new_traj = jax.tree_util.tree_map(_repeat_last, traj)
+   new_traj = new_traj.replace(
+       x=new_xy_points[..., 0],
+       y=new_xy_points[..., 1],
+--- a/waymax/metrics/__init__.py
++++ b/waymax/metrics/__init__.py
+@@ -25,3 +25,10 @@
+ from waymax.metrics.roadgraph import WrongWayMetric
+ from waymax.metrics.route import OffRouteMetric
+ from waymax.metrics.route import ProgressionMetric
++from src.rosettasim.eval.rte.waymax_metrics import (
++    WOSAADEMetric,
++    WOSACDistanceToNearestObjectMetric,
++    WOSACDistanceToRoadEdgeMetric,
++    WOSACKinematicMetric,
++    WOSATTcMetric,
++)
+--- a/waymax/metrics/metric_factory.py
++++ b/waymax/metrics/metric_factory.py
+@@ -23,7 +23,7 @@
+ from waymax.metrics import overlap
+ from waymax.metrics import roadgraph
+ from waymax.metrics import route
+-
++from src.rosettasim.eval.rte import waymax_metrics as WOSAC_metrics
+ 
+ _METRICS_REGISTRY: dict[str, abstract_metric.AbstractMetric] = {
+     'log_divergence': imitation.LogDivergenceMetric(),
+@@ -33,6 +33,24 @@
+     'sdc_wrongway': roadgraph.WrongWayMetric(),
+     'sdc_progression': route.ProgressionMetric(),
+     'sdc_off_route': route.OffRouteMetric(),
++    # these is for WOSAC eval, may not suitbale for per-step eval
++    # kinematic
++    'wosac_kinematic': WOSAC_metrics.WOSACKinematicMetric(),
++    # interact
++    'distance_to_nearest_object': WOSAC_metrics.WOSACDistanceToNearestObjectMetric(), #collision can be derived from this
++    'times_to_collision': WOSAC_metrics.WOSATTcMetric(),
++    # map
++    'distance_to_road_edge': WOSAC_metrics.WOSACDistanceToRoadEdgeMetric(), #offroad can be derived from this
++    # short-term ADE
++    'ade': WOSAC_metrics.WOSAADEMetric(),
++    # 'num_placement': WOSAC_metrics.WOSACNumPlacementMetric(),
++    # 'distance_placement': WOSAC_metrics.WOSACDistancePlacementMetric(),
++    # placement
++    # 'num_placement'
++    # 'num_removement'
++    # 'distance_placement'
++    # 'distance_removement'
++
+ }
+ 
+ 

@@ -1,0 +1,18 @@
+task: short
+name: ${model.name}_${task}
+output_dir: ${oc.env:EVAL_RUN_ROOT, ./output/eval}
+seed: null
+future_steps: 80
+num_rollouts: 32
+insert_agents: false
+num_eval_samples: -1
+cleanup_shards: true
+shift: 5
+lane_weight: 0.0
+retrieval_k: 1
+rollout_gpus: [0, 1, 2, 3, 4, 5, 6, 7]
+rollout_workers_per_gpu: 5
+
+data:
+  val_raw_dir: ${oc.env:PREPROCESSED_WAYMO}/validation
+  tf_record_dir: ${oc.env:PREPROCESSED_WAYMO}/validation_tfrecords_splitted

@@ -1,0 +1,14 @@
+backend:
+  name: trajtok
+  gpus: [0, 1, 2, 3, 4, 5]
+  metric_devices: [cuda:2, cuda:3, cuda:4, cuda:5]
+  judge_devices: [cuda:0, cuda:1]
+  workers_per_gpu: 4
+  agent_chunk_size: 16
+  use_api: true
+  debug: false
+  omp_num_threads: 1
+  sd_latents: ${oc.env:PREPROCESSED_SD_LATENTS}
+  log_features_dir: ${oc.env:RTE_LOG_FEATURES_DIR}
+  validation_data_dir: ${oc.env:RTE_VALIDATION_DATA_DIR}
+  sd_ckpt_path: ${oc.env:SD_CKPT_PATH}
